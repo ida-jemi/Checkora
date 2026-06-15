@@ -1,44 +1,13 @@
 /* ================================================================
-   themes.css  –  Board colour themes & piece-set support
+   themes.css  –  Board theme & piece-set support for Checkora
    Place this file in:  static/game/css/themes.css
    Load it AFTER your main board.css in board.html
+
+   NOTE: Board square colours are applied entirely via JavaScript
+   (customisation.js injects a <style> tag with !important so it
+   beats any hardcoded colours already in board.css).
+   This file only owns the customisation panel UI.
    ================================================================ */
-
-/* ── Default (Classic) ── */
-:root {
-  --sq-light: #f0d9b5;
-  --sq-dark:  #b58863;
-}
-
-/* ── Green ── */
-[data-board-theme="green"] {
-  --sq-light: #ffffdd;
-  --sq-dark:  #86a666;
-}
-
-/* ── Blue ── */
-[data-board-theme="blue"] {
-  --sq-light: #dee3e6;
-  --sq-dark:  #8ca2ad;
-}
-
-/* ── Midnight ── */
-[data-board-theme="midnight"] {
-  --sq-light: #d1d1c9;
-  --sq-dark:  #4b4b4b;
-}
-
-/* ── Apply colours to squares ── */
-/* Adjust selectors to match the actual class names used in board.html */
-.square.light,
-.light-square {
-  background-color: var(--sq-light);
-}
-
-.square.dark,
-.dark-square {
-  background-color: var(--sq-dark);
-}
 
 /* ================================================================
    Customisation Panel
@@ -90,23 +59,4 @@
 #customisation-panel select:focus {
   outline: none;
   border-color: #888;
-}
-
-/* Toggle button (tab on the side of the panel) */
-#customisation-toggle {
-  position: fixed;
-  top: 50%;
-  right: 0;
-  transform: translateY(-50%);
-  background: #333;
-  color: #f0f0f0;
-  border: none;
-  padding: 12px 6px;
-  cursor: pointer;
-  border-radius: 6px 0 0 6px;
-  writing-mode: vertical-rl;
-  font-size: 12px;
-  letter-spacing: 1px;
-  z-index: 999;
-  display: none; /* shown by JS after panel hides */
 }
